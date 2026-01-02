@@ -1,0 +1,22 @@
+{
+    "manifest_version": 3,
+    "name": "Link X-Ray",
+    "version": "1.0.0",
+    "description": "Inspect links before clicking. View redirects, trackers, downloads, and security risk instantly.",
+    "author": "Your Name",
+    "host_permissions": ["<all_urls>"],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [{
+        "matches": ["<all_urls>"],
+        "js": ["content.js"],
+        "css": ["style.css"]
+    }],
+    "icons": {
+        "16": "icons/icon16.png",
+        "32": "icons/icon32.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    }
+}

@@ -1,0 +1,240 @@
+/* =========================================================
+   Tooltip Container
+   ========================================================= */
+
+#link-xray-tooltip {
+    position: absolute;
+    /* Position tooltip relative to page */
+    z-index: 999999;
+    /* Ensure tooltip appears above all content */
+    min-width: 300px;
+    /* Prevent very narrow tooltips */
+    max-width: 560px;
+    /* Limit width for readability */
+    max-height: 420px;
+    /* Enable vertical scrolling for long content */
+    padding: 14px 16px;
+    /* Internal spacing for comfortable reading */
+    background: #0f172a;
+    /* Dark background for contrast */
+    color: #e5e7eb;
+    /* Light text color */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont;
+    /* Native system font stack */
+    font-size: 12px;
+    /* Base font size */
+    line-height: 1.5;
+    /* Improve text readability */
+    border-radius: 12px;
+    /* Rounded corners for modern UI */
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    /* Floating shadow effect */
+    overflow-y: auto;
+    /* Allow scrolling when content exceeds height */
+}
+
+
+/* =========================================================
+   Tooltip Title
+   ========================================================= */
+
+.title {
+    font-size: 13px;
+    /* Slightly larger than body text */
+    font-weight: 600;
+    /* Semi-bold for emphasis */
+    margin-bottom: 10px;
+    /* Space below title */
+    color: #f9fafb;
+    /* Brighter text for header */
+}
+
+
+/* =========================================================
+   Key–Value Rows (Label + Value Layout)
+   ========================================================= */
+
+.row {
+    display: grid;
+    /* Grid layout for label-value alignment */
+    grid-template-columns: 80px 1fr;
+    /* Fixed label column, flexible value column */
+    gap: 8px;
+    /* Space between label and value */
+    margin-top: 6px;
+    /* Vertical spacing between rows */
+    align-items: start;
+    /* Align content to the top */
+}
+
+.row span:first-child {
+    font-size: 11px;
+    /* Smaller font for labels */
+    font-weight: 500;
+    /* Medium weight for clarity */
+    color: #9ca3af;
+    /* Muted color to reduce dominance */
+}
+
+.row span:last-child {
+    color: #e5e7eb;
+    /* Main value text color */
+    /* Ensure long URLs are fully visible and wrap correctly */
+    white-space: pre-wrap;
+    /* Preserve wrapping and line breaks */
+    word-break: break-all;
+    /* Break long unbroken strings (URLs) */
+    overflow-wrap: anywhere;
+    /* Allow wrapping at any point if needed */
+    line-height: 1.45;
+    /* Slightly tighter line spacing */
+}
+
+
+/* =========================================================
+   URL Blocks (Final URL / Redirect Path)
+   ========================================================= */
+
+.url {
+    margin: 6px 0 10px 0;
+    /* Space above and below URL block */
+    padding: 8px;
+    /* Inner padding for separation */
+    background: rgba(255, 255, 255, 0.05);
+    /* Subtle background highlight */
+    border-radius: 8px;
+    /* Rounded corners */
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    /* Monospace for URLs */
+    font-size: 11px;
+    /* Slightly smaller for dense content */
+    white-space: pre-wrap;
+    /* Allow wrapping */
+    word-break: break-all;
+    /* Force breaks in long URLs */
+    overflow-wrap: anywhere;
+    /* Avoid horizontal overflow */
+}
+
+
+/* =========================================================
+   Expand / Collapse Toggle
+   ========================================================= */
+
+.toggle {
+    margin-top: 8px;
+    /* Space above toggle */
+    font-size: 11px;
+    /* Small control text */
+    color: #60a5fa;
+    /* Link-like blue color */
+    cursor: pointer;
+    /* Indicate interactivity */
+    user-select: none;
+    /* Prevent text selection */
+}
+
+.toggle:hover {
+    text-decoration: underline;
+    /* Hover feedback */
+}
+
+
+/* =========================================================
+   Risk Badge
+   ========================================================= */
+
+.risk {
+    margin-top: 12px;
+    /* Separate from content above */
+    padding: 6px 10px;
+    /* Inner spacing */
+    display: inline-block;
+    /* Size based on content */
+    width: fit-content;
+    /* Shrink to text width */
+    font-size: 11px;
+    /* Compact badge text */
+    font-weight: 600;
+    /* Emphasize importance */
+    border-radius: 999px;
+    /* Pill-shaped badge */
+}
+
+.risk.low {
+    background: rgba(34, 197, 94, 0.15);
+    /* Green background */
+    color: #22c55e;
+    /* Green text */
+}
+
+.risk.medium {
+    background: rgba(245, 158, 11, 0.15);
+    /* Amber background */
+    color: #f59e0b;
+    /* Amber text */
+}
+
+.risk.high {
+    background: rgba(239, 68, 68, 0.15);
+    /* Red background */
+    color: #ef4444;
+    /* Red text */
+}
+
+
+/* =========================================================
+   Pin Indicator (Click-to-Pin Header)
+   ========================================================= */
+
+.pin {
+    display: flex;
+    /* Align title and pin icon */
+    justify-content: space-between;
+    /* Push pin icon to the right */
+    align-items: center;
+    /* Vertical centering */
+    cursor: pointer;
+    /* Indicate clickable header */
+}
+
+.pin-indicator {
+    font-size: 14px;
+    /* Slightly larger pin icon */
+}
+
+
+/* =========================================================
+   Action Buttons (Copy URL / Copy Path)
+   ========================================================= */
+
+.actions {
+    display: flex;
+    /* Horizontal button layout */
+    gap: 8px;
+    /* Space between buttons */
+    margin: 8px 0;
+    /* Vertical spacing */
+}
+
+.actions button {
+    padding: 4px 8px;
+    /* Compact button padding */
+    font-size: 11px;
+    /* Small button text */
+    background: rgba(255, 255, 255, 0.08);
+    /* Subtle button background */
+    border: none;
+    /* Remove default border */
+    border-radius: 6px;
+    /* Rounded corners */
+    color: #e5e7eb;
+    /* Button text color */
+    cursor: pointer;
+    /* Pointer cursor */
+}
+
+.actions button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    /* Hover feedback */
+}
